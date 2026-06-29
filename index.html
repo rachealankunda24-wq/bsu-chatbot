@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSU Student Support — Campus Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23BA0C2F'/><text x='16' y='22' text-anchor='middle' font-size='18' fill='white' font-family='serif' font-weight='bold'>B</text></svg>" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">B</div>
+      <div>
+        <div class="logo-name">Ball State</div>
+        <div class="logo-sub">University</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Quick access</div>
+      <button class="nav-btn active" onclick="filterCategory('all')">
+        <span class="nav-icon">◉</span> All services
+      </button>
+      <button class="nav-btn" onclick="filterCategory('academics')">
+        <span class="nav-icon">📚</span> Academics
+      </button>
+      <button class="nav-btn" onclick="filterCategory('finance')">
+        <span class="nav-icon">💳</span> Finance
+      </button>
+      <button class="nav-btn" onclick="filterCategory('health')">
+        <span class="nav-icon">🏥</span> Health & Wellness
+      </button>
+      <button class="nav-btn" onclick="filterCategory('campus')">
+        <span class="nav-icon">🏫</span> Campus Life
+      </button>
+      <button class="nav-btn" onclick="filterCategory('tech')">
+        <span class="nav-icon">💻</span> Technology
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="https://www.bsu.edu" target="_blank" rel="noopener">bsu.edu ↗</a>
+      <div class="footer-note">Powered by Claude AI</div>
+    </div>
+  </aside>
+
+  <!-- Main area -->
+  <main class="main">
+
+    <!-- Header bar -->
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
+      <div class="topbar-title">
+        <span class="topbar-bot-name">Campus Assistant</span>
+        <span class="status-dot"></span>
+        <span class="status-text">Online</span>
+      </div>
+      <button class="settings-btn" onclick="toggleSettings()" title="Settings">⚙</button>
+    </header>
+
+    <!-- Settings panel -->
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-inner">
+        <div class="settings-row">
+          <label for="apiKeyInput">Anthropic API Key</label>
+          <input
+            type="password"
+            id="apiKeyInput"
+            placeholder="sk-ant-..."
+            autocomplete="off"
+            oninput="saveKey(this.value)"
+          />
+        </div>
+        <p class="settings-note">
+          Your key is stored only in this browser session and never sent anywhere except the Anthropic API.
+          Get a key at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Chat window -->
+    <section class="chat-area" id="chatArea">
+      <!-- Messages injected here -->
+    </section>
+
+    <!-- Suggested chips -->
+    <div class="chips-bar" id="chipsBar">
+      <span class="chips-label">Try asking:</span>
+      <button class="chip" onclick="sendChip(this)">Where is financial aid?</button>
+      <button class="chip" onclick="sendChip(this)">How do I get a transcript?</button>
+      <button class="chip" onclick="sendChip(this)">I need mental health support</button>
+      <button class="chip" onclick="sendChip(this)">IT help with Wi-Fi</button>
+      <button class="chip" onclick="sendChip(this)">Campus dining hours</button>
+      <button class="chip" onclick="sendChip(this)">Find a study room</button>
+    </div>
+
+    <!-- Input bar -->
+    <div class="input-bar">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Ask about any campus service, location, or website…"
+        maxlength="300"
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendMessage(); }"
+      />
+      <button class="send-btn" onclick="sendMessage()" aria-label="Send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="services.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
